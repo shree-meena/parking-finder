@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARKING FINDER WEBSITE</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#f0f2f5;padding:20px;}
+.header{background:#0d47a1;color:white;padding:15px;text-align:center;border-radius:10px;margin-bottom:20px;font-size:24px;}
+.card{width:500px;background:white;border-radius:15px;padding:20px;margin:20px auto;position:relative;display:none;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+.card.active{display:block;}
+
+/* NUMBER CIRCLE REMOVE PANNITEN - idha delete panniten */
+/* .number{position:absolute;top:15px;left:15px;width:40px;height:40px;color:white;border-radius:50%;display:flex;justify-content:center;align-items:center;font-weight:bold;font-size:20px;} */
+
+h2{text-align:center;margin-bottom:15px;font-size:28px;}
+.icon{text-align:center;font-size:60px;margin-bottom:15px;}
+.box{border:2px solid #ddd;border-radius:10px;padding:15px;}
+input{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px;}
+button{width:100%;padding:12px;color:white;border:none;font-size:16px;border-radius:5px;cursor:pointer;margin-top:10px;}
+.btn-gray{background:#666;}
+ul{margin-top:15px;padding-left:20px;}
+li{margin:6px 0;}
+/* Module Colors - number background remove panniten */
+#home{border:3px solid #2e8b57;} #home h2,#home .icon{color:#2e8b57;}
+#register{border:3px solid #1565c0;} #register h2,#register .icon{color:#1565c0;} #register button{background:#1565c0;}
+#login{border:3px solid #7b2cbf;} #login h2,#login .icon{color:#7b2cbf;} #login button{background:#7b2cbf;}
+#search{border:3px solid orange;} #search h2,#search .icon{color:orange;} #search button{background:green;}
+#details{border:3px solid #009688;} #details h2{color:#009688;} #details button{background:#1565c0;}
+#booking{border:3px solid #e91e63;} #booking h2{color:#e91e63;} #booking button{background:#e91e63;}
+#mybookings{border:3px solid green;} #mybookings h2{color:green;}
+#admin{border:3px solid orange;} #admin h2{color:orange;}
+.status{float:right;background:#4CAF50;color:white;padding:5px 10px;border-radius:5px;font-size:13px;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+th,td{border:1px solid #ddd;padding:8px;text-align:center;}
+th{background:#e8f5e9;}
+.admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;}
+.admin-grid div{background:#fff3e0;padding:15px;border-radius:8px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="header"><i class="fa-solid fa-car"></i> PARKING FINDER WEBSITE - MODULES</div>
+
+<!-- 1. HOME MODULE -->
+<div class="card active" id="home">
+<!-- <div class="number">1</div> ITHA REMOVE PANNITEN -->
+<h2>HOME MODULE</h2>
+<div class="icon"><i class="fa-solid fa-house"></i></div>
+<div style="background:#1f2430;padding:15px;border-radius:10px;color:white;">
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:20px;">
+<strong>PARKING FINDER</strong>
+<div>
+<span style="margin-left:10px;cursor:pointer;" onclick="showPage('home')">Home</span>
+<span style="margin-left:10px;cursor:pointer;" onclick="showPage('search')">Search</span>
+<span style="margin-left:10px;cursor:pointer;" onclick="showPage('login')">Login</span>
+<span style="margin-left:10px;cursor:pointer;" onclick="showPage('register')">Register</span>
+</div>
+</div>
+<h1 style="font-size:28px;">Find the Best<br>Parking Near You</h1>
+<p>Search, Compare and Book Parking Slots Easily</p>
+<button style="background:#44b749;" onclick="showPage('search')">Search Parking</button>
+</div>
+<ul><li>Welcome page</li><li>Website introduction</li><li>Search Parking button</li></ul>
+</div>
+
+<!-- 2. REGISTER MODULE -->
+<div class="card" id="register">
+<!-- <div class="number">2</div> ITHA REMOVE PANNITEN -->
+<h2>USER REGISTRATION</h2>
+<div class="icon"><i class="fa-solid fa-user-plus"></i></div>
+<div class="box">
+<h3 style="text-align:center;">Create New Account</h3>
+<input type="text" placeholder="Full Name">
+<input type="email" placeholder="Email">
+<input type="text" placeholder="Phone Number">
+<input type="password" placeholder="Password">
+<input type="password" placeholder="Confirm Password">
+<button>Register</button>
+<button class="btn-gray" onclick="showPage('login')">Already have account? Login</button>
+<button class="btn-gray" onclick="showPage('home')">Back to Home</button>
+</div>
+<ul><li>New user account create</li><li>Name, Email, Phone Number</li><li>Password</li></ul>
+</div>
+
+<!-- 3. LOGIN MODULE -->
+<div class="card" id="login">
+<!-- <div class="number">3</div> ITHA REMOVE PANNITEN -->
+<h2>LOGIN MODULE</h2>
+<div class="icon"><i class="fa-solid fa-lock"></i></div>
+<div class="box">
+<h3 style="text-align:center;">Login to Your Account</h3>
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<a href="#" style="display:block;text-align:right;">Forgot Password?</a>
+<button onclick="showPage('search')">Login</button>
+<button class="btn-gray" onclick="showPage('register')">New User? Register</button>
+<button class="btn-gray" onclick="showPage('home')">Back to Home</button>
+</div>
+<ul><li>User login</li><li>Email & Password verification</li></ul>
+</div>
+
+<!-- 4. SEARCH MODULE -->
+<div class="card" id="search">
+<!-- <div class="number">4</div> ITHA REMOVE PANNITEN -->
+<h2>SEARCH PARKING</h2>
+<div class="icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+<div class="box">
+<h3 style="text-align:center;">Search Parking</h3>
+<div style="display:flex;gap:10px;">
+<input type="text" placeholder="Enter Area / Location">
+<button style="width:auto;" onclick="showPage('details')">Search</button>
+</div>
+<h3 style="margin-top:15px;">Popular Areas</h3>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+<button style="background:white;color:black;border:1px solid #ccc;" onclick="showPage('details')">Anna Nagar</button>
+<button style="background:white;color:black;border:1px solid #ccc;" onclick="showPage('details')">T. Nagar</button>
+<button style="background:white;color:black;border:1px solid #ccc;" onclick="showPage('details')">Adyar</button>
+</div>
+<button class="btn-gray" onclick="showPage('home')">Back to Home</button>
+</div>
+<ul><li>Area / Location search</li><li>Available parking list display</li></ul>
+</div>
+
+<!-- 5. PARKING DETAILS -->
+<div class="card" id="details">
+<!-- <div class="number">5</div> ITHA REMOVE PANNITEN -->
+<h2>PARKING DETAILS</h2>
+<div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+<div class="box">
+<span class="status">Available</span>
+<h3>ABC Mall Parking</h3>
+<p><b>Location :</b> Anna Nagar, Chennai</p>
+<p><b>Total Slots :</b> 100</p>
+<p><b>Available Slots :</b> 25</p>
+<p><b>Parking Fee :</b> ₹20 / Hour</p>
+<p><b>Timing :</b> 6:00 AM - 11:00 PM</p>
+<button onclick="showPage('booking')">Book Now</button>
+<button class="btn-gray" onclick="showPage('search')">Back to Search</button>
+</div>
+<ul><li>Parking Name, Location</li><li>Total Slots, Available Slots</li></ul>
+</div>
+
+<!-- 6. BOOKING MODULE -->
+<div class="card" id="booking">
+<!-- <div class="number">6</div> ITHA REMOVE PANNITEN -->
+<h2>BOOKING MODULE</h2>
+<div class="icon"><i class="fa-solid fa-calendar-check"></i></div>
+<div class="box">
+<h3 style="text-align:center;">Book Parking</h3>
+<p><b>Parking :</b> ABC Mall Parking</p>
+<p><b>Date :</b> <input type="date"></p>
+<p><b>From Time :</b> <input type="time"></p>
+<p><b>To Time :</b> <input type="time"></p>
+<p><b>Total Amount :</b> ₹60</p>
+<button onclick="showPage('mybookings')">Confirm Booking</button>
+<button class="btn-gray" onclick="showPage('details')">Back</button>
+</div>
+<ul><li>Select parking slot</li><li>Book parking</li><li>Booking confirmation</li></ul>
+</div>
+
+<!-- 7. MY BOOKINGS -->
+<div class="card" id="mybookings">
+<!-- <div class="number">7</div> ITHA REMOVE PANNITEN -->
+<h2>MY BOOKINGS</h2>
+<div class="icon"><i class="fa-solid fa-list"></i></div>
+<div class="box">
+<table>
+<tr><th>Parking Name</th><th>Date</th><th>Time</th><th>Amount</th><th>Status</th></tr>
+<tr><td>ABC Mall Parking</td><td>20-05-2024</td><td>10AM-1PM</td><td>₹60</td><td style="background:#d4edda;">Confirmed</td></tr>
+</table>
+<button onclick="showPage('admin')">Go to Admin</button>
+<button class="btn-gray" onclick="showPage('home')">Back to Home</button>
+</div>
+<ul><li>View booked parking</li><li>Booking date & time</li><li>Booking status</li></ul>
+</div>
+
+<!-- 8. ADMIN MODULE -->
+<div class="card" id="admin">
+<!-- <div class="number">8</div> ITHA REMOVE PANNITEN -->
+<h2>ADMIN MODULE</h2>
+<div class="icon"><i class="fa-solid fa-user-gear"></i></div>
+<div class="box">
+<div class="admin-grid">
+<div><i class="fa-solid fa-plus"></i><br>Add Parking</div>
+<div><i class="fa-solid fa-list"></i><br>View Parkings</div>
+<div><i class="fa-solid fa-pen"></i><br>Edit Parking</div>
+<div><i class="fa-solid fa-trash"></i><br>Delete Parking</div>
+<div><i class="fa-solid fa-calendar"></i><br>View Bookings</div>
+<div><i class="fa-solid fa-right-from-bracket"></i><br>Logout</div>
+</div>
+<button class="btn-gray" onclick="showPage('home')">Back to Home</button>
+</div>
+<ul><li>Admin login</li><li>Add, Update, Delete parking</li><li>View all bookings</li></ul>
+</div>
+
+<script>
+// Page change panra function
+function showPage(pageId){
+    document.querySelectorAll('.card').forEach(card => {
+        card.classList.remove('active');
+    });
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0,0); // mela pogum
+}
+</script>
+
+</body>
+</html>
